@@ -2,6 +2,7 @@ mod draw;
 mod mesh;
 mod object;
 mod object_dir;
+mod tex;
 mod trans;
 
 use bevy_ecs::{
@@ -13,6 +14,7 @@ use mesh::*;
 use object::*;
 use object_dir::*;
 use std::marker::PhantomData;
+use tex::*;
 use trans::*;
 
 use pyo3::{prelude::*, types::PyType};
