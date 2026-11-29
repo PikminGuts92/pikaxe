@@ -104,7 +104,7 @@ impl Default for Vert {
 
 
 #[derive(Default, Clone, Component)]
-#[require(ObjectComponent)]
+#[require(ObjectComponent, TransComponent, DrawComponent)]
 #[autotrait(extends=Trans + Draw)]
 pub struct MeshComponent {
     pub mat: String,
