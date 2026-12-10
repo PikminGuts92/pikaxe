@@ -103,8 +103,9 @@ impl Default for Vert {
 }
 
 
-#[derive(Default, Clone, Component)]
-#[require(ObjectComponent, TransComponent, DrawComponent)]
+#[derive(Default, Clone)]
+#[cfg_attr(feature = "bevy", derive(Component))]
+#[cfg_attr(feature = "bevy", require(ObjectComponent, TransComponent, DrawComponent))]
 #[autotrait(extends=Trans + Draw)]
 pub struct MeshComponent {
     pub mat: String,
@@ -124,7 +125,8 @@ pub struct MeshComponent {
 }
 
 #[milo(class_name="Mesh")]
-#[derive(Default, Clone, Bundle)]
+#[derive(Default, Clone)]
+#[cfg_attr(feature = "bevy", derive(Bundle))]
 pub struct MeshInstance {
     pub(crate) object: ObjectComponent,
     pub(crate) draw: DrawComponent,

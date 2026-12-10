@@ -43,8 +43,9 @@ impl From<u32> for TransConstraint {
     }
 }
 
-#[derive(Default, Clone, Component)]
-#[require(ObjectComponent)]
+#[derive(Default, Clone)]
+#[cfg_attr(feature = "bevy", derive(Component))]
+#[cfg_attr(feature = "bevy", require(ObjectComponent))]
 #[autotrait(extends=Object)]
 pub struct TransComponent {
     pub local_xfm: Transform,
@@ -57,7 +58,8 @@ pub struct TransComponent {
 }
 
 #[milo(class_name="Trans")]
-#[derive(Default, Clone, Bundle)]
+#[derive(Default, Clone)]
+#[cfg_attr(feature = "bevy", derive(Bundle))]
 pub struct TransInstance {
     pub(crate) object: ObjectComponent,
     pub(crate) trans: TransComponent,

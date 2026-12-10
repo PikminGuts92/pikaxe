@@ -3,7 +3,8 @@ use pikaxe_derive::{autotrait, milo};
 use pyo3::{prelude::*, types::PyType};
 use super::ObjectTyped;
 
-#[derive(Default, Clone, Component)]
+#[derive(Default, Clone)]
+#[cfg_attr(feature = "bevy", derive(Component))]
 //#[autotrait(extends=Default + Clone + Bundle)]
 pub struct ObjectComponent {
     pub id: u32,
@@ -42,12 +43,14 @@ pub(crate) trait LoadObjectFromQuery : Object + Sized {
 }
 
 #[milo(class_name="Object")]
-#[derive(Default, Clone, Bundle)]
+#[derive(Default, Clone)]
+#[cfg_attr(feature = "bevy", derive(Bundle))]
 //#[pyclass(name="Object", subclass)]
 pub struct ObjectInstance {
     pub(crate) object: ObjectComponent,
 }
 
+#[cfg(feature = "bevy")]
 impl LoadObjectFromQuery for ObjectInstance {
     fn load_from_query_with_id(world: &mut World, entity: Entity) -> Option<Self> {
         let mut query = world.query::<super::ObjectQuery>(); // TODO: Move query to same file

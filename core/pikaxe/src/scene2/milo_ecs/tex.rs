@@ -3,8 +3,9 @@ use crate::texture::Bitmap;
 use pikaxe_derive::{autotrait, milo};
 use super::{Object, ObjectComponent};
 
-#[derive(Default, Clone, Component)]
-#[require(ObjectComponent)]
+#[derive(Default, Clone)]
+#[cfg_attr(feature = "bevy", derive(Component))]
+#[cfg_attr(feature = "bevy", require(ObjectComponent))]
 #[autotrait(extends=Object)]
 pub struct TexComponent {
     pub width: u32,
@@ -21,7 +22,8 @@ pub struct TexComponent {
 }
 
 #[milo(class_name="Tex")]
-#[derive(Default, Clone, Bundle)]
+#[derive(Default, Clone)]
+#[cfg_attr(feature = "bevy", derive(Bundle))]
 pub struct TexInstance {
     pub(crate) object: ObjectComponent,
     pub(crate) tex: TexComponent,

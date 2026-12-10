@@ -30,8 +30,9 @@ impl From<u32> for OverrideIncludeInDepthOnlyPass {
     }
 }
 
-#[derive(Default, Clone, Component)]
-#[require(ObjectComponent)]
+#[derive(Default, Clone)]
+#[cfg_attr(feature = "bevy", derive(Component))]
+#[cfg_attr(feature = "bevy", require(ObjectComponent))]
 #[autotrait(extends=Object)]
 pub struct DrawComponent {
     pub showing: bool,
@@ -42,7 +43,8 @@ pub struct DrawComponent {
 }
 
 #[milo(class_name="Draw")]
-#[derive(Default, Clone, Bundle)]
+#[derive(Default, Clone)]
+#[cfg_attr(feature = "bevy", derive(Bundle))]
 pub struct DrawInstance {
     pub(crate) object: ObjectComponent,
     pub(crate) draw: DrawComponent,

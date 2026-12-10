@@ -34,6 +34,22 @@ MiloFile
 Possibly give MiloFile its own "name" property because it doesn't always match object dir
 */
 
+pub type ObjectRef<T> = std::rc::Rc<std::cell::RefCell<T>>;
+
+#[derive(Clone)]
+pub enum Objects {
+    Object(ObjectRef<ObjectInstance>),
+    Draw(ObjectRef<DrawInstance>),
+    Mesh(ObjectRef<MeshInstance>),
+    Tex(ObjectRef<TexInstance>),
+    Trans(ObjectRef<TransInstance>),
+    ObjectDir(ObjectRef<ObjectDirInstance>),
+}
+
+pub enum ObjectDirs {
+    ObjectDir(ObjectRef<ObjectDirInstance>),
+}
+
 #[derive(Default, Clone)]
 pub struct ObjectNamedPointer { // TODO: Add generic type constraint?
     pub name: String,
@@ -69,6 +85,7 @@ pub enum ObjectDirTyped {
     ObjectDir(Box<dyn ObjectDir>),
 }
 
+#[cfg(feature = "bevy")]
 #[derive(Component, Clone)] // TODO: Implement default?
 pub enum ObjectTypeDefinition {
     // TODO: Should be able to add type definition restriction to ObjectNamedPointer
@@ -77,6 +94,7 @@ pub enum ObjectTypeDefinition {
     ObjectDir
 }
 
+#[cfg(feature = "bevy")]
 impl ObjectTypeDefinition {
     /*pub(crate) fn get_query(&self) {
         let query = match self {
@@ -104,6 +122,7 @@ pub fn add_milo_classes(m: &Bound<'_, PyModule>) -> PyResult<()> {
     Ok(())
 }
 
+#[cfg(feature = "bevy")]
 #[derive(QueryData)]
 struct ObjectQuery {
     entity: Entity,
@@ -111,6 +130,7 @@ struct ObjectQuery {
     type_definition: &'static ObjectTypeDefinition,
 }
 
+#[cfg(feature = "bevy")]
 #[derive(QueryData)]
 struct TransQuery {
     entity: Entity,
@@ -118,6 +138,7 @@ struct TransQuery {
     trans: &'static TransComponent,
 }
 
+#[cfg(feature = "bevy")]
 #[derive(QueryData)]
 struct ObjectDirQuery {
     entity: Entity,
@@ -132,6 +153,7 @@ struct MiloFile {
     pub dir_object: ObjectNamedPointer,
 }
 
+#[cfg(feature = "bevy")]
 impl MiloFile {
     pub fn get_directory(&self, milo_engine: &mut MiloEnvironment) -> ObjectDirTyped {
         todo!()
@@ -145,11 +167,13 @@ impl MiloFile {
     }
 }
 
+#[cfg(feature = "bevy")]
 #[derive(Default)]
 pub struct MiloEnvironment {
     world: World,
 }
 
+#[cfg(feature = "bevy")]
 impl MiloEnvironment {
     // TODO: Extract query behaviors to another struct
     /*fn create_object<T: Object>(&mut self) -> T {

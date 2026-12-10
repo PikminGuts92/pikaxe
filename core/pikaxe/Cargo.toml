@@ -42,6 +42,8 @@ rstest = { workspace = true }
 audio = [ "bitstream-io", "fon", "wav" ]
 audio_experimental = []
 bitstream-io = ["dep:bitstream-io"]
+#bevy = [ "bevy_ecs" ]
+bevy = []
 midi = [ "pikaxe_midi" ]
 model = [ "gltf", "gltf-json", "pikaxe_gltf", "k", "nalgebra", "serde" ]
 python = [ "pyo3" ]
