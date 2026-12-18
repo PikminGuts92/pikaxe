@@ -46,6 +46,16 @@ pub enum Objects {
     ObjectDir(ObjectRef<ObjectDirInstance>),
 }
 
+//#[derive(Clone)]
+pub enum ObjectsPython {
+    Object(Py<ObjectInstance>),
+    Draw(Py<DrawInstance>),
+    Mesh(Py<MeshInstance>),
+    Tex(Py<TexInstance>),
+    Trans(Py<TransInstance>),
+    ObjectDir(Py<ObjectDirInstance>),
+}
+
 pub enum ObjectDirs {
     ObjectDir(ObjectRef<ObjectDirInstance>),
 }
